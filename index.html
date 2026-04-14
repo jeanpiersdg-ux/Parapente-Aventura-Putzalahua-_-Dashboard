@@ -1,0 +1,460 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--sky:#e8f4fd;
+--sky2:#d0eaf8;
+--sky3:#b8dff4;
+--brand-lime:#5a8f00;
+--brand-lime-light:#A3F221;
+--brand-blue:#0077b6;
+--brand-blue-mid:#00ACF2;
+--brand-red:#c0152a;
+--brand-red-light:#F51720;
+--white:#ffffff;
+--card-bg:#ffffff;
+--card-border:rgba(0,119,182,0.14);
+--text-dark:#0d2a3e;
+--text-mid:#2e5a78;
+--text-muted:#5a849e;
+--text-dim:#8ab0c8;
+--accent-strip:#0077b6;
+}
+.db{font-family:'Barlow',sans-serif;background:#eaf5fd;color:var(--text-dark);min-height:100vh}
+.header{background:var(--white);border-bottom:3px solid var(--brand-blue-mid);padding:26px 32px 22px;position:relative;overflow:hidden}
+.header-sky{position:absolute;top:0;left:0;right:0;bottom:0;background:#f0f9ff;z-index:0}
+.header-cloud1{position:absolute;top:8px;right:60px;width:120px;height:40px;background:rgba(255,255,255,0.9);border-radius:50px;z-index:0;opacity:0.7}
+.header-cloud2{position:absolute;top:18px;right:20px;width:80px;height:28px;background:rgba(255,255,255,0.85);border-radius:50px;z-index:0;opacity:0.7}
+.header-stripe{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#A3F221 0%,#00ACF2 50%,#F51720 100%);z-index:2}
+.header-content{position:relative;z-index:1}
+.header-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.brand-mark{display:flex;align-items:center;gap:14px}
+.brand-icon{width:50px;height:50px;border-radius:50%;background:#0077b6;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #A3F221}
+.brand-icon svg{width:26px;height:26px}
+.brand-title{font-family:'Barlow Condensed',sans-serif}
+.brand-title h1{font-size:21px;font-weight:700;color:var(--text-dark);letter-spacing:0.04em;line-height:1.1;text-transform:uppercase}
+.brand-title p{font-size:11px;color:var(--brand-blue);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-top:3px}
+.header-meta{display:flex;gap:7px;flex-wrap:wrap;align-items:flex-start}
+.badge{padding:4px 11px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase}
+.badge-blue{background:#dbeef9;color:#0077b6;border:1px solid #a8d6f0}
+.badge-lime{background:#e8f9d0;color:#3e6b00;border:1px solid #b5e07a}
+.badge-red{background:#fde8ea;color:#9a1020;border:1px solid #f5a5ad}
+.header-sub{margin-top:12px;font-size:12px;color:var(--text-muted);display:flex;gap:20px;flex-wrap:wrap}
+.header-sub span{display:flex;align-items:center;gap:5px}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex-shrink:0}
+.dot-lime{background:#A3F221}
+.dot-blue{background:#00ACF2}
+.dot-red{background:#F51720}
+.main{padding:22px 28px;display:grid;gap:20px}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);margin-bottom:13px;display:flex;align-items:center;gap:8px}
+.sec-title::after{content:'';flex:1;height:1px;background:rgba(0,119,182,0.15)}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:11px}
+.kpi{background:var(--white);border:1px solid var(--card-border);border-radius:10px;padding:15px 17px;border-top:3px solid transparent}
+.kpi.kl{border-top-color:#A3F221}
+.kpi.kb{border-top-color:#00ACF2}
+.kpi.kr{border-top-color:#F51720}
+.kpi.kg{border-top-color:#0077b6}
+.kpi-label{font-size:10.5px;color:var(--text-dim);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:7px}
+.kpi-val{font-family:'Barlow Condensed',sans-serif;font-size:27px;font-weight:700;line-height:1;color:var(--text-dark)}
+.kpi-val.lime{color:#3e6b00}
+.kpi-val.blue{color:#0077b6}
+.kpi-val.red{color:#c0152a}
+.kpi-sub{font-size:10.5px;color:var(--text-muted);margin-top:5px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.card{background:var(--white);border:1px solid var(--card-border);border-radius:12px;padding:18px 20px}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:15px;letter-spacing:0.04em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.plat-badge{font-size:10px;padding:2px 8px;border-radius:3px;font-weight:700;letter-spacing:0.05em}
+.fb{background:#dbeef9;color:#0056a3}
+.tk{background:#ffe8ee;color:#9a1020}
+.score-ring{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.ring-wrap{position:relative;width:72px;height:72px;flex-shrink:0}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.ring-num{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--text-dark)}
+.ring-denom{font-size:9px;color:var(--text-dim)}
+.score-info h3{font-size:14px;font-weight:600;color:var(--text-dark);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.03em}
+.score-info p{font-size:11.5px;color:var(--text-muted);margin-top:3px;line-height:1.5}
+.progress-item{margin-bottom:10px}
+.progress-header{display:flex;justify-content:space-between;margin-bottom:4px}
+.progress-name{font-size:11.5px;color:var(--text-muted)}
+.progress-pct{font-size:11.5px;font-weight:600;color:var(--text-dark)}
+.progress-track{height:5px;background:#e6f2fb;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px}
+.bench-item{display:flex;align-items:center;gap:10px;margin-bottom:11px;padding-bottom:11px;border-bottom:1px solid #e8f3fa}
+.bench-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.bench-name{font-size:12.5px;font-weight:500;color:var(--text-dark);flex:1}
+.bench-num{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;width:52px;text-align:right}
+.bench-bar{flex:2;height:6px;background:#dbeef9;border-radius:3px;overflow:hidden}
+.bench-fill{height:100%;border-radius:3px;background:#00ACF2}
+.bench-fill.nos{background:#F51720}
+.hashtag-cloud{display:flex;flex-wrap:wrap;gap:6px}
+.hashtag{font-size:11px;padding:3px 10px;border-radius:4px;font-weight:500}
+.ht-orange{background:#fff3e0;color:#b35c00;border:1px solid #f5c87a}
+.ht-blue{background:#dbeef9;color:#0056a3;border:1px solid #90cbe8}
+.ht-gray{background:#f0f4f7;color:#5a849e;border:1px solid #c8dde9}
+.valores-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.valor-item{background:#f4f9fd;border:1px solid #d5eaf5;border-radius:7px;padding:9px 11px;display:flex;align-items:flex-start;gap:8px}
+.valor-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.valor-text{font-size:11.5px;color:var(--text-muted);line-height:1.4}
+.valor-text strong{color:var(--text-dark);font-weight:600;display:block;margin-bottom:1px;font-size:11.5px}
+.publico-box{background:#f0f8ff;border:1px solid #b8dff4;border-radius:8px;padding:11px 14px;margin-top:12px}
+.publico-box p{font-size:12px;color:var(--text-mid);line-height:1.6}
+.footer{padding:14px 28px;border-top:1px solid #d0eaf8;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#f0f9ff}
+.footer-left{font-size:11px;color:var(--text-dim)}
+@media(max-width:660px){.two-col,.three-col{grid-template-columns:1fr}}
+</style>
+
+<div class="db">
+
+<div class="header">
+  <div class="header-sky"></div>
+  <div class="header-cloud1"></div>
+  <div class="header-cloud2"></div>
+  <div class="header-stripe"></div>
+  <div class="header-content">
+    <div class="header-top">
+      <div class="brand-mark">
+        <div class="brand-icon">
+          <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 19 Q7 8 13 6 Q19 4 22 10 Q18 10 15 13.5 Q12 17 11 21 Z" fill="rgba(255,255,255,0.15)" stroke="#A3F221" stroke-width="1.3"/>
+            <path d="M11 21 Q13 15 17 13 Q21 11 22 10" stroke="white" stroke-width="1.5" fill="none"/>
+            <circle cx="13" cy="21" r="1.8" fill="#F51720"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>Parapente Aventura Putzalahua</h1>
+          <p>Redes Sociales · Abril 2026</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="badge badge-red">Puntuación 38/100</span>
+        <span class="badge badge-blue">TikTok + Facebook</span>
+        <span class="badge badge-lime">Acción requerida</span>
+      </div>
+    </div>
+    <div class="header-sub">
+      <span><span class="dot dot-lime"></span>Cerro Putzalahua, Belisario Quevedo</span>
+      <span><span class="dot dot-blue"></span>Latacunga, Cotopaxi — Ecuador</span>
+      <span><span class="dot dot-blue"></span>@parapenteputzalahua</span>
+      <span><span class="dot dot-lime"></span>~3.510 m s.n.m.</span>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div>
+    <div class="sec-title">Métricas generales</div>
+    <div class="kpi-row">
+      <div class="kpi kl">
+        <div class="kpi-label">Seguidores TikTok</div>
+        <div class="kpi-val lime">1.157</div>
+        <div class="kpi-sub">@parapenteputzalahua</div>
+      </div>
+      <div class="kpi kb">
+        <div class="kpi-label">Siguiendo TikTok</div>
+        <div class="kpi-val blue">2.661</div>
+        <div class="kpi-sub">Ratio inverso — a mejorar</div>
+      </div>
+      <div class="kpi kg">
+        <div class="kpi-label">Me gusta TikTok</div>
+        <div class="kpi-val" style="color:#0077b6">13K</div>
+        <div class="kpi-sub">Total acumulado</div>
+      </div>
+      <div class="kpi kr">
+        <div class="kpi-label">Seguidores Facebook</div>
+        <div class="kpi-val red">370</div>
+        <div class="kpi-sub">Perfil personal, no página</div>
+      </div>
+      <div class="kpi kl">
+        <div class="kpi-label">Videos publicados</div>
+        <div class="kpi-val lime">333</div>
+        <div class="kpi-sub">Total en TikTok</div>
+      </div>
+      <div class="kpi kb">
+        <div class="kpi-label">Vistas promedio</div>
+        <div class="kpi-val blue">358</div>
+        <div class="kpi-sub">Por video reciente</div>
+      </div>
+      <div class="kpi kg">
+        <div class="kpi-label">Engagement est.</div>
+        <div class="kpi-val" style="color:#0077b6">5.2%</div>
+        <div class="kpi-sub">Tasa de compromiso</div>
+      </div>
+      <div class="kpi kr">
+        <div class="kpi-label">Precio mercado</div>
+        <div class="kpi-val red">$65</div>
+        <div class="kpi-sub">USD biplaza (ref.)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><span class="plat-badge tk">TK</span> TikTok — Optimización</div>
+      <div class="score-ring">
+        <div class="ring-wrap">
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="30" fill="none" stroke="#dbeef9" stroke-width="7"/>
+            <circle cx="36" cy="36" r="30" fill="none" stroke="#A3F221" stroke-width="7" stroke-dasharray="188.5" stroke-dashoffset="94.2" stroke-linecap="round"/>
+          </svg>
+          <div class="ring-center"><span class="ring-num">5</span><span class="ring-denom">/10</span></div>
+        </div>
+        <div class="score-info">
+          <h3>Rendimiento medio</h3>
+          <p>Buen nicho visual, falta volumen y regularidad de publicación</p>
+        </div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span class="progress-name">Nombre de usuario (SEO)</span><span class="progress-pct" style="color:#3e6b00">85%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:85%;background:#A3F221"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span class="progress-name">Calidad de contenido</span><span class="progress-pct" style="color:#0056a3">60%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:60%;background:#00ACF2"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span class="progress-name">Uso de hashtags</span><span class="progress-pct" style="color:#b35c00">45%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:45%;background:#f7931e"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span class="progress-name">Consistencia de publicación</span><span class="progress-pct" style="color:#c0152a">30%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:30%;background:#F51720"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="plat-badge fb">FB</span> Facebook — Optimización</div>
+      <div class="score-ring">
+        <div class="ring-wrap">
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="30" fill="none" stroke="#dbeef9" stroke-width="7"/>
+            <circle cx="36" cy="36" r="30" fill="none" stroke="#F51720" stroke-width="7" stroke-dasharray="188.5" stroke-dashoffset="113.1" stroke-linecap="round"/>
+          </svg>
+          <div class="ring-center"><span class="ring-num" style="color:#c0152a">4</span><span class="ring-denom">/10</span></div>
+        </div>
+        <div class="score-info">
+          <h3>Rendimiento bajo</h3>
+          <p>Perfil personal usado como negocio, sin herramientas de empresa</p>
+        </div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span class="progress-name">Optimización del perfil</span><span class="progress-pct" style="color:#c0152a">30%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:30%;background:#F51720"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span class="progress-name">Frecuencia de publicación</span><span class="progress-pct" style="color:#b35c00">40%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:40%;background:#f7931e"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span class="progress-name">Interacción con seguidores</span><span class="progress-pct" style="color:#c0152a">35%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:35%;background:#F51720"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span class="progress-name">Recursos visuales</span><span class="progress-pct" style="color:#b35c00">50%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:50%;background:#f7931e"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Rendimiento por video (muestra TikTok)</div>
+      <div style="display:flex;gap:14px;margin-bottom:10px;font-size:11px;color:var(--text-muted)">
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#0077b6;display:inline-block"></span>Vistas por video</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:18px;height:2px;background:#F51720;display:inline-block;border-top:2px dashed #F51720"></span>Promedio 358</span>
+      </div>
+      <div style="position:relative;height:190px">
+        <canvas id="videoChart" role="img" aria-label="Vistas por video en TikTok: Video4 588, Video3 416, Video6 299, Video1 250, Video2 250, Video5 249">588, 416, 299, 250, 250, 249 vistas.</canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Benchmarking competitivo</div>
+      <div class="bench-item">
+        <div class="bench-name">Ecuparapente</div>
+        <div class="bench-bar"><div class="bench-fill" style="width:100%"></div></div>
+        <div class="bench-num" style="color:#0056a3">128K</div>
+      </div>
+      <div class="bench-item">
+        <div class="bench-name">Parapente EC Av.</div>
+        <div class="bench-bar"><div class="bench-fill" style="width:73%"></div></div>
+        <div class="bench-num" style="color:#0056a3">94K</div>
+      </div>
+      <div class="bench-item">
+        <div class="bench-name">Aeroclub Cotopaxi</div>
+        <div class="bench-bar"><div class="bench-fill" style="width:18%"></div></div>
+        <div class="bench-num" style="color:var(--text-dim)">local</div>
+      </div>
+      <div class="bench-item">
+        <div class="bench-name" style="color:#c0152a;font-weight:600">Putzalahua (nosotros)</div>
+        <div class="bench-bar"><div class="bench-fill nos" style="width:2%"></div></div>
+        <div class="bench-num" style="color:#c0152a">1.2K</div>
+      </div>
+      <div style="margin-top:13px;padding:10px 12px;background:#f0f8ff;border-radius:8px;border-left:3px solid #00ACF2">
+        <p style="font-size:11.5px;color:#0056a3;line-height:1.5">Instagram sin cuenta detectada — <strong>@parapenteputzalahua disponible.</strong> Meta: 1.000 seguidores en 90 días.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Interacción promedio por video</div>
+      <div style="display:flex;gap:12px;margin-bottom:10px;font-size:11px;color:var(--text-muted)">
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#00ACF2;display:inline-block"></span>Me gusta</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#A3F221;display:inline-block"></span>Comentarios</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#f7931e;display:inline-block"></span>Favoritos</span>
+      </div>
+      <div style="position:relative;height:170px">
+        <canvas id="interChart" role="img" aria-label="Interacción promedio: me gusta 18, comentarios 0.5, favoritos 0.7">Me gusta 18, comentarios 0.5, favoritos 0.7.</canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Distribución de plataformas</div>
+      <div style="display:flex;gap:12px;margin-bottom:10px;font-size:11px;color:var(--text-muted)">
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:50%;background:#00ACF2;display:inline-block"></span>TikTok 75.7%</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:50%;background:#0056a3;display:inline-block"></span>Facebook 24.3%</span>
+      </div>
+      <div style="position:relative;height:170px;display:flex;align-items:center;justify-content:center">
+        <canvas id="distChart" role="img" aria-label="Distribución seguidores: TikTok 1157 (75.7%), Facebook 370 (24.3%)">TikTok 1157, Facebook 370.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Valores corporativos</div>
+      <div class="valores-grid">
+        <div class="valor-item">
+          <div class="valor-dot" style="background:#A3F221"></div>
+          <div class="valor-text"><strong>Seguridad operativa</strong>Protocolos y control técnico en cada vuelo</div>
+        </div>
+        <div class="valor-item">
+          <div class="valor-dot" style="background:#00ACF2"></div>
+          <div class="valor-text"><strong>Confianza</strong>Acompañamiento profesional continuo</div>
+        </div>
+        <div class="valor-item">
+          <div class="valor-dot" style="background:#f7931e"></div>
+          <div class="valor-text"><strong>Responsabilidad</strong>Criterio técnico en cada experiencia</div>
+        </div>
+        <div class="valor-item">
+          <div class="valor-dot" style="background:#A3F221"></div>
+          <div class="valor-text"><strong>Acomp. humano</strong>Gestión emocional del cliente</div>
+        </div>
+        <div class="valor-item" style="grid-column:span 2">
+          <div class="valor-dot" style="background:#00ACF2"></div>
+          <div class="valor-text"><strong>Experiencia memorable</strong>Vivencias significativas que trascienden el momento del servicio</div>
+        </div>
+      </div>
+      <div class="publico-box">
+        <p><strong style="color:#0056a3">Público objetivo:</strong> Adultos jóvenes <strong style="color:#0056a3">23–38 años</strong>, NSE medio-alto. Latacunga, Salcedo, Pujilí, Ambato y Quito. Sin experiencia previa en deportes extremos. Buscan superar el miedo y generar un recuerdo significativo.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Hashtags recomendados</div>
+      <div class="hashtag-cloud">
+        <span class="hashtag ht-orange">#parapenteecuador</span>
+        <span class="hashtag ht-orange">#parapentecotopaxi</span>
+        <span class="hashtag ht-orange">#putzalahua</span>
+        <span class="hashtag ht-orange">#latacunga</span>
+        <span class="hashtag ht-orange">#aventuraecuador</span>
+        <span class="hashtag ht-blue">#turismoecuador</span>
+        <span class="hashtag ht-blue">#parapente</span>
+        <span class="hashtag ht-blue">#volarecuador</span>
+        <span class="hashtag ht-blue">#cotopaxi</span>
+        <span class="hashtag ht-blue">#turismocotopaxi</span>
+        <span class="hashtag ht-gray">#paragliding</span>
+        <span class="hashtag ht-gray">#belisarioquevedo</span>
+        <span class="hashtag ht-gray">#deportesextremos</span>
+        <span class="hashtag ht-gray">#fyp</span>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:14px;flex-wrap:wrap;font-size:11px">
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:#f7931e;display:inline-block"></span><span style="color:var(--text-muted)">Alto volumen local</span></span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:#00ACF2;display:inline-block"></span><span style="color:var(--text-muted)">Volumen medio</span></span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:#c8dde9;display:inline-block"></span><span style="color:var(--text-muted)">Complementarios</span></span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <span class="footer-left">Parapente Aventura Putzalahua · Universidad Técnica de Ambato · Diseño de Marca 2025–2026</span>
+  <div style="display:flex;gap:6px">
+    <span class="badge badge-lime">Grupo #2</span>
+    <span class="badge badge-blue">Abril 2026</span>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+new Chart(document.getElementById('videoChart').getContext('2d'),{
+  type:'bar',
+  data:{
+    labels:['Video 4','Video 3','Video 6','Video 1','Video 2','Video 5'],
+    datasets:[{
+      label:'Vistas',
+      data:[588,416,299,250,250,249],
+      backgroundColor:function(c){return c.raw>=500?'#0077b6':c.raw>=350?'#00ACF2':'#85c7e8'},
+      borderRadius:4,borderSkipped:false
+    },{
+      label:'Promedio',data:[358,358,358,358,358,358],
+      type:'line',borderColor:'#F51720',borderDash:[5,4],borderWidth:1.5,pointRadius:0,tension:0
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{ticks:{color:'#5a849e',font:{size:10}},grid:{color:'#e8f3fa'},border:{color:'#d0e8f5'}},
+      y:{ticks:{color:'#5a849e',font:{size:10}},grid:{color:'#e8f3fa'},border:{color:'#d0e8f5'},min:0,max:700}
+    }
+  }
+});
+
+new Chart(document.getElementById('interChart').getContext('2d'),{
+  type:'bar',
+  data:{
+    labels:['Me gusta','Comentarios','Favoritos'],
+    datasets:[{
+      label:'Promedio',
+      data:[18,0.5,0.7],
+      backgroundColor:['#00ACF2','#A3F221','#f7931e'],
+      borderRadius:5,borderSkipped:false
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{ticks:{color:'#5a849e',font:{size:11}},grid:{display:false},border:{color:'#d0e8f5'}},
+      y:{ticks:{color:'#5a849e',font:{size:10}},grid:{color:'#e8f3fa'},border:{color:'#d0e8f5'},min:0,max:22}
+    }
+  }
+});
+
+new Chart(document.getElementById('distChart').getContext('2d'),{
+  type:'doughnut',
+  data:{
+    labels:['TikTok 1.157','Facebook 370'],
+    datasets:[{
+      data:[1157,370],
+      backgroundColor:['#00ACF2','#0056a3'],
+      borderColor:['#ffffff','#ffffff'],
+      borderWidth:3,
+      hoverOffset:6
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    cutout:'65%',
+    plugins:{legend:{display:false}}
+  }
+});
+</script>
